@@ -107,37 +107,59 @@ button:hover {
     border-radius: 16px;
     padding: 1.5rem; 
     margin-bottom: 1rem;
-    display: flex; 
-    flex-direction: column;
-    gap: 0.5rem;
     box-shadow: 0 4px 6px rgba(0,0,0,0.05);
     border: 1px solid rgba(255, 255, 255, 0.5);
+    /* Smooth transition for delete animation */
+    transition: all 0.3s ease;
     animation: slideUp 0.4s ease-out forwards;
-    position: relative;
 }
 
-@keyframes slideUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+.guest-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
 }
 
 .guest-info strong { 
-    display: block; 
     color: #111827; 
     font-size: 1.1rem; 
 }
 
-.guest-info span {
-    color: var(--text-secondary);
-    font-size: 0.95rem;
+/* Action Buttons Container */
+.actions {
+    display: flex;
+    gap: 8px;
+    opacity: 0.7;
+    transition: opacity 0.2s;
 }
 
-.guest-entry::before {
-    content: '"';
-    position: absolute;
-    top: 10px;
-    right: 20px;
-    font-size: 3rem;
-    color: rgba(0,0,0,0.05);
-    font-family: serif;
+.guest-entry:hover .actions {
+    opacity: 1;
 }
+
+/* Action Buttons Styling */
+.btn-icon {
+    background: rgba(255,255,255,0.5);
+    border: 1px solid rgba(0,0,0,0.05);
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    width: auto; /* Override general button width */
+    box-shadow: none; /* Override general button shadow */
+    color: var(--text-secondary);
+    transition: all 0.2s;
+}
+
+.btn-icon:hover {
+    transform: translateY(-2px);
+    background: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.edit-btn:hover { color: #667eea; border-color: #667eea; }
+.delete-btn:hover { color: #e73c7e; border-color: #e73c7e; }
+
+/* Remove the old Quote icon as it interferes with buttons visually */
+.guest-entry::before { display: none; }

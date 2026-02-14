@@ -1,38 +1,61 @@
-// Selectors
 const listElement = document.getElementById('guest-list');
-const nameInput = document.getElementById('nameInput');
-const learnInput = document.getElementById('learnInput');
+const submitBtn = document.querySelector('button[type="submit"]');
 
-/**
- * Creates HTML for a single entry and appends it to the list.
- * @param {Object} entry 
- */
-export const renderEntry = ({ name, learn }) => {
+export const renderEntry = ({ id, name, learn }) => {
+    // If updating an existing UI element, remove it first to re-render clean
+    const existingElement = document.querySelector(`li[data-id="${id}"]`);
+    if (existingElement) existingElement.remove();
+
     const li = document.createElement('li');
     li.className = 'guest-entry';
+    li.dataset.id = id; // Critical for linking UI to Data
     
-    // Using semantic HTML structure
+    // We used simple unicode icons for buttons to keep it lightweight
     li.innerHTML = `
-        <div class="guest-info">
-            <strong>${escapeHtml(name)}</strong>
+        <div class="guest-content">
+            <div class="guest-header">
+                <strong>${escapeHtml(name)}</strong>
+                <div class="actions">
+                    <button class="btn-icon edit-btn" title="Edit">✎</button>
+                    <button class="btn-icon delete-btn" title="Delete">✕</button>
+                </div>
+            </div>
             <span>${escapeHtml(learn)}</span>
         </div>
     `;
     
-    listElement.appendChild(li);
+    // Prepend to list so newest is always top
+    listElement.prepend(li);
 };
 
-/**
- * Clears the form inputs.
- */
+export const removeEntryFromDOM = (id) => {
+    const el = document.querySelector(`li[data-id="${id}"]`);
+    if (el) {
+        // Add a fade-out animation before removing
+        el.style.opacity = '0';
+        el.style.transform = 'scale(0.9)';
+        setTimeout(() => el.remove(), 300);
+    }
+};
+
+export const populateForm = (name, learn) => {
+    document.getElementById('nameInput').value = name;
+    document.getElementById('learnInput').value = learn;
+    setSubmitMode(true);
+};
+
 export const clearForm = () => {
-    nameInput.value = '';
-    learnInput.value = '';
+    document.getElementById('nameInput').value = '';
+    document.getElementById('learnInput').value = '';
+    setSubmitMode(false);
 };
 
-/**
- * Basic XSS prevention helper
- */
+// Toggle button state between "Sign Guestbook" and "Update Entry"
+const setSubmitMode = (isEditing) => {
+    submitBtn.textContent = isEditing ? 'Update Entry' : 'Sign Guestbook';
+    submitBtn.dataset.mode = isEditing ? 'edit' : 'create';
+};
+
 const escapeHtml = (text) => {
     const div = document.createElement('div');
     div.textContent = text;
